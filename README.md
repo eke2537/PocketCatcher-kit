@@ -16,4 +16,4 @@ BOOTHの商品ページ: https://ekemlab.booth.pm/items/9297062
 ## 使用条件
 
 - プログラム(`firmware/`): MIT License です(`firmware/LICENSE`)。
-- ビルドガイド(`buildguide/`): 読むのは自由です。再配布と転載はできません。
+- ビルドガイド(`buildguide/`): 再配布と転載は禁止します。
