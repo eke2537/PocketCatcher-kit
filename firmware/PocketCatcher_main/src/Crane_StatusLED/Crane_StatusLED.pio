@@ -1,0 +1,22 @@
+; SK6812MINI-E へ 1 ビットずつ送る。1 ビット = 10 サイクル(800kHz で 1.25µs)。
+; High の時間は 0 が 3 サイクル(375ns)、1 が 6 サイクル(750ns)。
+; データシート(OPSCO Rev.04)の T0H 0.2〜0.4µs・T1H 0.58〜1.0µs・周期 1.2µs 以上に収まる。
+; Raspberry Pi の pico-examples の ws2812.pio と同じ形で、サイクル数だけ変えた。
+; このファイルを直したら、Pico SDK の pioasm で Crane_StatusLED.pio.h を作り直す(pioasm -o c-sdk Crane_StatusLED.pio Crane_StatusLED.pio.h)。
+
+.program Crane_StatusLED
+.side_set 1
+
+.define public T1 3
+.define public T2 3
+.define public T3 4
+
+.wrap_target
+bitloop:
+    out x, 1       side 0 [T3 - 1] ; Low の残り。次のビットを取り出す
+    jmp !x do_zero side 1 [T1 - 1] ; High を始める
+do_one:
+    jmp bitloop    side 1 [T2 - 1] ; 1 なら High を延ばす
+do_zero:
+    nop            side 0 [T2 - 1] ; 0 なら Low にする
+.wrap
