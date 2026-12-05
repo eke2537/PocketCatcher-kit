@@ -6,9 +6,10 @@ PocketCatcher は、3Dプリンターで作る卓上のクレーンゲームで�
 | フォルダ | 中身 |
 |---|---|
 | `firmware/` | 本体のプログラム(`PocketCatcher_main`)と、基板の動作確認用のプログラム(`board_check`)。改造の案内は `firmware/README.md` |
-| `buildguide/` | ビルドガイド。`01-introduction.md` から順に読みます |
+| `buildguide/` | ビルドガイド。`01-introduction.md` から順に読んでください。 |
 
-組み立てには、専用の基板と3Dモデル(STL)が要ります。どちらもBOOTHで販売しています。
+組み立てには、専用の基板と3Dモデル(STL)が必要です。
+BOOTHで販売中です。
 
 BOOTHの商品ページ: https://ekemlab.booth.pm/items/9297062
 
