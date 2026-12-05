@@ -83,7 +83,6 @@ firmware/
 │       ├── Crane_StatusLED/     フルカラー LED
 │       ├── Crane_Settings/      調整値の保存
 │       └── Crane_Console/       USB シリアルの命令
-└── board_check/                 基板の動作確認用(部品を 1 つずつ動かす。7 章)
 ```
 
 ## 4. Arduino IDE の準備と書き込み
