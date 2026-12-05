@@ -3,7 +3,7 @@
 // 読み方
 //   game_loop() の switch に、状態(待機・X 移動・下降 …)ごとの処理が上から順に並んでいる。
 //   各状態は「条件がそろったら、次の動きを始めて enter(次の状態) を呼ぶ」という形になっている。
-//   使える命令の例(詳しくは src/ の中の .h)
+//   よく使う関数の例(詳しくは src/ の中の .h)
 //     Crane_Axis_move(AXIS_Z, CRANE_AXIS_MINUS)     Z を下げ始める(+ は上、− は下)
 //     Crane_Axis_is_at_end(AXIS_X, CRANE_AXIS_PLUS) X 最大のスイッチが入っていれば true
 //     Crane_Button_is_pressed(BUTTON_1)             ボタン 1 を押していれば true
@@ -181,7 +181,7 @@ void game_loop(uint32_t now_ms) {
         case GAME_CHECK_OPEN:
             if (!Crane_ArmUnit_is_moving()) {
                 log_line("爪 閉(パワー%u)", grip_power());
-                Crane_ArmUnit_close_arm();  // つかむパワー
+                Crane_ArmUnit_close_arm();  // つかむ力(grip_power)で閉じる
                 enter(GAME_CHECK_GRIP);
             }
             break;
@@ -189,7 +189,7 @@ void game_loop(uint32_t now_ms) {
         case GAME_CHECK_GRIP:
             if (!Crane_ArmUnit_is_moving()) {
                 log_line("爪 脱力(パワー0) → X・Y 原点へ移動開始");
-                Crane_ArmUnit_rest_arm();  // 力を抜く(パワー 0)。待機に入る前に信号を止めるので、ばねを巻かない角度で閉じる
+                Crane_ArmUnit_rest_arm();  // 力を抜く(力 0)。待機に入る前に信号を止めるので、ばねを巻かない角度で閉じておく
                 Crane_Axis_move(AXIS_X, CRANE_AXIS_MINUS);
                 Crane_Axis_move(AXIS_Y, CRANE_AXIS_MINUS);
                 enter(GAME_CHECK_RETURN);
@@ -207,7 +207,7 @@ void game_loop(uint32_t now_ms) {
 
         // ---- 待機: ボタン 1 でプレイを始める ----
         case GAME_IDLE:
-            Crane_Button_was_pressed(BUTTON_2);  // 順番が違うので捨てる
+            Crane_Button_was_pressed(BUTTON_2);  // ボタン 2 を先に押しても始めない(押した記録を捨てる)
             if (Crane_Button_was_pressed(BUTTON_1)) {
                 log_line("ボタン1 押下 → X 右へ移動開始");
                 s_x_run_ms = 0;
@@ -232,7 +232,7 @@ void game_loop(uint32_t now_ms) {
 
         // ---- ボタン 2 を押している間 Y+(奥)へ。離したら爪を開く ----
         case GAME_WAITING_Y:
-            Crane_Button_was_pressed(BUTTON_1);  // 1 プレイ 1 回なので捨てる
+            Crane_Button_was_pressed(BUTTON_1);  // ボタン 1 は 1 プレイに 1 回なので、もう一度押しても捨てる
             if (Crane_Button_was_pressed(BUTTON_2)) {
                 log_line("ボタン2 押下 → Y 奥へ移動開始");
                 Crane_Axis_move(AXIS_Y, CRANE_AXIS_PLUS);
@@ -293,7 +293,7 @@ void game_loop(uint32_t now_ms) {
             }
             break;
 
-        // 上昇を始めて rise_weaken_ms 経ったら上昇中の判定。その前に上端に着いたら上昇中の判定はしない
+        // 上昇を始めて rise_weaken_ms 経ったら上昇中の判定をする。その前に上端に着いたら、上昇中の判定はしない
         case GAME_RAISING:
             if (Crane_Axis_is_at_end(AXIS_Z, CRANE_AXIS_PLUS)) {
                 log_line("Z 上端到達(上昇時間 " SEC_FMT ")", SEC(s_now - s_state_since));

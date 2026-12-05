@@ -2,37 +2,37 @@
 //   1. 調整値の初期値(メンテナンスの操作で変えて保存した値があれば、そちらが優先される)
 //   2. LED の色
 //   3. 端子・部品(配線を変えたときだけ直す)
-// 調整値の初期値は 2026-10-15〜16 に実機で遊んで決めた。色は仮。
+// 調整値の初期値は、作者の試作機で遊んで決めた。
 
 #include "settings.h"
 
 // ---- 1. 調整値の初期値 ----
-// 爪の角度は 2026-10-15 に board_check で測った値(ユーザー)。開いた角度・閉じきる角度は、
-// 爪を目で見て合わせた。最大の角度は、ばねが巻かれて固くなり始める少し手前。
-// 爪や取り付けを変えたら、メンテナンスの操作で測り直して保存する。
-// 待ち時間は 2026-10-16 に遊んでみて決めた(ユーザー)。
-// C++ では並び順を game.h の game_settings_t と同じにする(違うとビルドが通らない)。
+// 爪の角度(パルス幅、µs)は作者の試作機で測った値。開いた角度と閉じきる角度は、爪を目で見て合わせた。
+// 最大の角度は、ばねが巻かれて固くなり始める少し手前。
+// 組み立ての差で 1 台ごとに変わるので、メンテナンスの操作で測り直して保存する(ビルドガイドの 11.7)。
+// 時間の単位はミリ秒。
+// メンバーは、Crane_ArmUnit.h の Crane_ArmUnit_config_t と game.h の game_settings_t に書いた順に並べる(違うとビルドが通らない)。
 const tuning_t DEFAULT_TUNING = {
     .arm = {
         .left = {.open_pulse = 550, .rest_pulse = 880, .max_pulse = 1800},
         .right = {.open_pulse = 2350, .rest_pulse = 2050, .max_pulse = 1150},
-        .grip_power = 60,//最初のアームの閉じる力(0〜100)
-        .carry_power = 10,//弱めた後のアームの閉じる力(0〜100)
-        .weaken_percent = 50, //弱める確率(0〜100%)
-        .open_time_ms = 700,// 爪を開くのにかける時間
-        .close_time_ms = 800,// 爪を閉じるのにかける時間
-        .weaken_time_ms = 500,// 弱めるのにかける時間
+        .grip_power = 60,        // つかむ力(0〜100)
+        .carry_power = 10,       // 弱めが当たった後の運ぶ力(0〜100)
+        .weaken_percent = 50,    // 1 回の判定で弱める確率(%)
+        .open_time_ms = 700,     // 爪を開くのにかける時間
+        .close_time_ms = 800,    // 爪を閉じるのにかける時間
+        .weaken_time_ms = 500,   // 力を弱めるのにかける時間
     },
     .game = {
-        .driver_wait_ms = 1000,// ドライバーが動き始める前の待ち時間
-        .open_wait_ms = 500,//爪を開く前の待機時間
-        .lower_wait_ms = 500,// 爪を下げる前の待機時間
-        .close_wait_ms = 500,// 爪を閉じる前の待機時間
-        .grab_wait_ms = 1000,// 爪を閉じた後の待機時間
-        .rise_weaken_ms = 1500,// 上昇を始めてから上昇中の弱め判定までの時間
-        .return_wait_ms = 800,// 原点に戻る前の待機時間
-        .drop_wait_ms = 500,// 爪開く前の待機時間
-        .release_wait_ms = 800,// 爪を開いた後の待機時間
+        .driver_wait_ms = 1000,  // 電源を入れてからモーターを動かせるようにするまで
+        .open_wait_ms = 500,     // ボタン 2 を離してから爪を開き始めるまで
+        .lower_wait_ms = 500,    // 爪を開き終えてから Z を下げ始めるまで
+        .close_wait_ms = 500,    // 糸がたるんで Z が止まってから爪を閉じ始めるまで
+        .grab_wait_ms = 1000,    // 爪を閉じ終えてから Z を上げ始めるまで
+        .rise_weaken_ms = 1500,  // Z を上げ始めてから上昇中の弱めの判定をするまで
+        .return_wait_ms = 800,   // 上端に着いてから X・Y を原点へ戻し始めるまで
+        .drop_wait_ms = 500,     // 原点に着いてから爪を開き始めるまで
+        .release_wait_ms = 800,  // 爪を開き終えてから閉じ始めるまで
 
         // ---- 移動中の弱めの判定を、原点へ戻る途中のどこで行うか ----
         // 弱めの判定は 1 プレイで 3 回ある。上昇中(上げ始めて rise_weaken_ms 後)、上端(Z が上端に着いたとき)、
@@ -50,7 +50,7 @@ const tuning_t DEFAULT_TUNING = {
         // 範囲にしているのは、毎回同じ時点だと遊ぶ人に読まれるため。
         // min を小さくすると、戻り始めてすぐ(獲得口から遠いところ)で弱めることがある。
         // max を大きくすると、判定の前に原点に着いて判定されないことが増える(着いたら判定しない)。
-        // 戻りは行きと同じ速さと仮定している(差があるかは未確認)。
+        // 戻りの速さは、行きと同じとみなしている(実際に差があるかは確かめていない)。
         .weaken_ratio_min = 20,  // 判定の時点の早いほうの端(戻る時間の何 % か)
         .weaken_ratio_max = 60,  // 判定の時点の遅いほうの端(戻る時間の何 % か)
         // 戻る時間がこれより短いとき(獲得口のすぐ近くでつかんだとき)は移動中の判定をしない。
@@ -69,8 +69,8 @@ const uint8_t ARM_LEFT_GPIO = 22;   // サーボ左(PWM3 A)
 const uint8_t ARM_RIGHT_GPIO = 23;  // サーボ右(PWM3 B)
 
 // 軸の並びは game.h の AXIS_X・AXIS_Y・AXIS_Z と同じ順
-// reverse は + を指示して逆へ動く軸を true にする。2026-10-16 に board_check の正転(IN1=H)で動いた向きから決めた。
-// モーターの線をつなぎ直したら確かめ直す
+// reverse は、+ を指示したのに逆へ動く軸だけ true にする。
+// モーターの線をつなぎ直したら確かめ直す(確かめ方はビルドガイドの 11.6)
 const Crane_Axis_config_t AXIS_CONFIG = {
     .count = 3,
     .axis = {
@@ -82,7 +82,7 @@ const Crane_Axis_config_t AXIS_CONFIG = {
     .end_is_high = true,               // 押された(糸のたるみは、たるんだ)・接触不良・断線のとき H
     .end_pull = CRANE_AXIS_PULL_NONE,  // 外付けの 1kΩ でプルアップ
     .reverse_wait_ms = 50,
-    .end_debounce_ms = 5,             // スイッチが 5ms 続けて入ったら端とみなす(仮)
+    .end_debounce_ms = 5,             // スイッチが 5ms 続けて入ったら端とみなす
 };
 
 // ボタンの並びは game.h の BUTTON_1・BUTTON_2 と同じ順
@@ -96,4 +96,4 @@ const Crane_Button_config_t BUTTON_CONFIG = {
 
 const uint8_t LED_GPIO = 28;
 const uint8_t LED_COUNT = 1;
-const uint8_t LED_MAX_LEVEL = 32;  // 明るさの上限(0〜255)。仮
+const uint8_t LED_MAX_LEVEL = 32;  // 明るさの上限(0〜255)。最大の明るさで点け続けると熱くなるため、低くしてある

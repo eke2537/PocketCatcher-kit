@@ -7,7 +7,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// 軸とボタンの番号(Crane_Axis・Crane_Button の setup に渡す順番。settings.h)
+// 軸とボタンの番号。settings.cpp の AXIS_CONFIG・BUTTON_CONFIG に並べた順と同じ
 enum { AXIS_X = 0, AXIS_Y = 1, AXIS_Z = 2 };
 enum { BUTTON_1 = 0, BUTTON_2 = 1 };
 
@@ -16,7 +16,7 @@ typedef enum {
     // 起動時の確認: Z 上端・X 最小・Y 最小のスイッチと爪を 1 回ずつ動かす(待ちは GAME_STARTING だけ)
     GAME_HOMING_Z,        // Z を上端まで巻き上げ、着いたら爪の信号を出して開く
     GAME_CHECK_OPEN,      // 爪が開き終えるのを待つ
-    GAME_CHECK_GRIP,      // つかむパワーで閉じる
+    GAME_CHECK_GRIP,      // つかむ力で閉じる
     GAME_CHECK_RETURN,    // 爪の力を抜き(rest)、X・Y を原点へ戻し、爪の信号を止めて待機へ
     // ここから 1 プレイ(GAME_IDLE より前は起動中として LED を黄にする)
     GAME_IDLE,        // 待機。ボタン 1 を待つ

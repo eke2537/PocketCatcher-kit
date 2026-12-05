@@ -22,7 +22,7 @@
 typedef struct {
     uint16_t open_pulse;  // 開いた角度(µs)。open で動く
     uint16_t rest_pulse;  // 爪が閉じきる角度(µs)。rest で動く(つかむ力 0)。信号を出し始めたときもこの角度
-    uint16_t max_pulse;   // 最大の角度(µs)(つかむ力 100)。ばねが巻き切られる手前に置く
+    uint16_t max_pulse;   // 最大の角度(µs)。つかむ力 100 のときの角度で、ばねが巻き切られる手前に置く
 } Crane_ArmUnit_arm_angle_t;
 
 typedef struct {

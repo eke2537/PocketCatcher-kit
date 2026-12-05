@@ -1,3 +1,6 @@
+// メンテナンスの操作の中身。USB シリアルから届いた命令を、下の COMMANDS の表で関数に振り分ける。
+// 命令を足すときは、cmd_… の関数を書いて COMMANDS に 1 行足す。
+
 #include "maintenance.h"
 
 #include <Arduino.h>
@@ -26,7 +29,7 @@ static home_step_t s_home;
 
 static const char *AXIS_NAMES = "XYZ";
 
-// ---- set 命令で変えられる値の一覧 ----
+// ---- set 命令で変えられる値の一覧(左が set で使う名前、右が tuning_t の中の名前) ----
 typedef enum { U8, U16, U32 } value_type_t;
 typedef struct {
     const char *name;
@@ -261,6 +264,7 @@ void maintenance_setup(tuning_t *tuning, uint32_t now_ms) {
 void maintenance_loop(uint32_t now_ms) {
     s_now = now_ms;
 
+    // 電源が落ち着くまで待ってから、モーターを動かせるようにする(命令もそれまで受け付けない)
     if (!s_driver_on && s_now - s_started >= s_tuning->game.driver_wait_ms) {
         Crane_Axis_driver_on();
         s_driver_on = true;
@@ -271,6 +275,7 @@ void maintenance_loop(uint32_t now_ms) {
         Serial.printf("\nPocketCatcher maintenance mode. type help\n> ");
     }
 
+    // move 命令で指定した時間が経った軸を止める
     for (int i = 0; i < CRANE_AXIS_MAX; i++) {
         if (s_timed[i] && (int32_t)(s_now - s_stop_at[i]) >= 0) {
             s_timed[i] = false;
@@ -278,6 +283,7 @@ void maintenance_loop(uint32_t now_ms) {
         }
     }
 
+    // home 命令: Z が上端に着いたら X・Y を原点へ戻し、両方着いたら終える
     if (s_home == HOME_Z && Crane_Axis_is_at_end(AXIS_Z, CRANE_AXIS_PLUS)) {
         Crane_Axis_move(AXIS_X, CRANE_AXIS_MINUS);
         Crane_Axis_move(AXIS_Y, CRANE_AXIS_MINUS);

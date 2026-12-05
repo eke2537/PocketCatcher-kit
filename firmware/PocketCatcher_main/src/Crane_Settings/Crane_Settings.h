@@ -2,7 +2,7 @@
 // 保存する中身(構造体)は使う側が決める。
 //
 // 使い方
-//   1. 起動時に Crane_Settings_load() を呼ぶ。false が返ったら(保存がない・壊れている・形が違う)初期値を使う
+//   1. 起動時に Crane_Settings_load() を呼ぶ。false が返ったら(保存がない・中身が正しくない・形が違う)初期値を使う
 //   2. 調整が済んだら Crane_Settings_save() で保存する
 //
 // 注意
@@ -19,7 +19,7 @@
 // 保存できる大きさの上限(バイト)。4KB から見出しの分を引いたもの
 #define CRANE_SETTINGS_MAX_SIZE 4000
 
-// 保存されている設定を data に読み出す。保存がない・壊れている・size か version が違うときは false(data は変えない)
+// 保存されている設定を data に読み出す。保存がない・中身が正しくない・size か version が違うときは false(data は変えない)
 bool Crane_Settings_load(void *data, uint32_t size, uint32_t version);
 
 // data を保存する。size が上限を超えるときは false
