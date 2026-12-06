@@ -83,7 +83,7 @@ PocketCatcherは、3Dプリンターで作る卓上サイズのクレーンゲ�
 
 | 名前 | 型番 | 数 | 購入先 |
 |---|---|---|---|
-| ミニモーター低速ギヤボックス(4速)(タミヤ) | 70189 | 3 | [ヨドバシ](https://www.yodobashi.com/product/100000001009993001/) |
+| ミニモーター低速ギヤボックス(4速)(タミヤ) | 70189 | 3 | [Amazon](https://amzn.asia/d/02KcsbGH) |
 | ラダーチェーン&スプロケットセット(タミヤ) | 70142 | 2 | [Amazon](https://amzn.asia/d/000hjpbq) |
 | マイクロサーボ | SG90 | 2 | [秋月電子](https://akizukidenshi.com/catalog/g/g108761/) |
 | モータードライバーモジュール | AE-TC78H653FTG | 3 | [秋月電子](https://akizukidenshi.com/catalog/g/g114746/) |
@@ -102,16 +102,18 @@ PocketCatcherは、3Dプリンターで作る卓上サイズのクレーンゲ�
 | XHベース付ポスト2P / 3P / 4P | B2B-XH-A / B3B-XH-A / B4B-XH-A | 3 / 4 / 1 | [2P](https://akizukidenshi.com/catalog/g/g112247/) / [3P](https://akizukidenshi.com/catalog/g/g112248/) / [4P](https://akizukidenshi.com/catalog/g/g112249/)(秋月電子) |
 | XHハウジング2P / 3P / 4P | XHP-2 / XHP-3 / XHP-4 | 3 / 4 / 1 | [2P](https://akizukidenshi.com/catalog/g/g112255/) / [3P](https://akizukidenshi.com/catalog/g/g112256/) / [4P](https://akizukidenshi.com/catalog/g/g112257/)(秋月電子) |
 | XHコンタクト | SXH-001T-P0.6 | 22 | [秋月電子](https://akizukidenshi.com/catalog/g/g112264/) |
-| 押しボタン30φ(三和電子) | OBSF-30-W | 2 | [マルツ](https://www.marutsu.co.jp/pc/i/9607/) |
+| 押しボタン30φ(三和電子) | OBSF-30シリーズ | 2 | [マルツ](https://www.marutsu.co.jp/pc/i/9607/) |
 | マイクロスイッチ(OMRON) | SS-10GL13 | 6 | [秋月電子](https://akizukidenshi.com/catalog/g/g114659/) |
 | プリント基板(USB Type-Cコネクター実装済み) | PocketCatcher_1 | 1 | — |
+
+押しボタンの色は好みで選んでください。
 
 ### 配線の材料
 
 | 名前 | 数 | 購入先 |
 |---|---|---|
 | 電線AWG24(赤・黒・白) | 長さは[電線の一覧](wiring-lengths.md) | [赤](https://akizukidenshi.com/catalog/g/g111090/) / [黒](https://akizukidenshi.com/catalog/g/g111091/) / [白](https://akizukidenshi.com/catalog/g/g113395/)(秋月電子) |
-| 熱収縮チューブ | 250〜300mm | [モノタロウ](https://www.monotaro.com/p/1838/1378/) |
+| 熱収縮チューブ | 250〜300mm | [モノタロウ](https://www.monotaro.com/p/1838/1256/) |
 | 結束バンド | 8本 | [モノタロウ](https://www.monotaro.com/p/7019/5607/) |
 | 釣り糸(ナイロン10号) | 0.5m | [Amazon](https://amzn.asia/d/0bhGbn12) |
 
