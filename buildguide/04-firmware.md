@@ -4,10 +4,12 @@
 
 ## 4.1 使うもの
 
-- 組み立てた基板(AE-RP2040とモータードライバーを付けたもの)
+- 組み立てた基板
 - PC
-- USB-Cケーブル(データ通信ができるもの)
-- プログラムのフォルダ`PocketCatcher_main`(データに同梱。最新版はGitHubで公開)
+- USB Type-Cケーブル(データ通信ができるもの)
+- プログラムのフォルダー`PocketCatcher_main`
+
+プログラムはGitHubの[PocketCatcher-kit](https://github.com/eke2537/PocketCatcher-kit)の`firmware/PocketCatcher_main`にあります。「Code」→「Download ZIP」でダウンロードして展開します。
 
 ## 4.2 Arduino IDEの準備
 
@@ -19,7 +21,7 @@
 
    ![追加のボードマネージャのURL](images/photo/fw_board_url.png)
 
-2. 「ツール」→「ボード」→「ボードマネージャ」で「Raspberry Pi Pico/RP2040/RP2350」(作者Earle F. Philhower, III)を入れます。
+2. 「ツール」→「ボード」→「ボードマネージャ」で「Raspberry Pi Pico/RP2040/RP2350」(作成者: Earle F. Philhower, III)を入れます。
 
    ![ボードマネージャ](images/photo/fw_board_manager.png)
 
@@ -27,7 +29,7 @@
 
 ## 4.3 本体のプログラムを書き込む
 
-1. `PocketCatcher_main`フォルダの`PocketCatcher_main.ino`をArduino IDEで開きます。
+1. `PocketCatcher_main`フォルダーの`PocketCatcher_main.ino`をArduino IDEで開きます。
 
 2. 「ツール」で次のように選びます。
 
@@ -38,12 +40,19 @@
 
    ![ツールの設定](images/photo/fw_tools.png)
 
-3. 初めて書き込むときだけ、AE-RP2040のBOOTボタンを押したままAE-RP2040とPCをUSB-Cケーブルでつなぎます。
+3. 初めて書き込むときだけ、AE-RP2040のBOOTボタンを押したままAE-RP2040とPCをUSB Type-Cケーブルでつなぎます。
 
    ![BOOTボタン](images/photo/fw_bootsel.jpg)
 
 4. 「ツール」→「ポート」でAE-RP2040のポートを選びます。
 
 5. 「書き込み」(→のボタン)を押します。
+
+6. Arduino IDEの下の欄にエラーが出ずに書き込みが終わったら、USB Type-Cケーブルを抜きます。
+
+## 4.4 確かめること
+
+- [ ] ボードに「Raspberry Pi Pico」、Flash Sizeに「2MB (no FS)」を選んで書き込んだ
+- [ ] 書き込みがエラーなしで終わった
 
 これでプログラムの書き込みは完了です。
