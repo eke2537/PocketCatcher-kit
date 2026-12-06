@@ -37,7 +37,7 @@
 
 3. AE-RP2040とPCをUSB Type-Cケーブルでつなぎます。
 
-4. Arduino IDEの「シリアルモニタ」を開き、速さを115200bpsと改行ありにします。`help`を送ると命令の一覧が出ます。
+4. Arduino IDEの「シリアルモニタ」を開き、プルダウンで「CRおよびLF」と「115200 baud」を選びます。`help`を送ると命令の一覧が出ます。
 
    ![命令の一覧](images/photo/op_help.png)
 
